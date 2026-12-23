@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>도쿄 4인 가족 액티브 여행지도 플래너 (2027.02.05~09)</title>
+  <title>도쿄 4인 가족 액티브 여행지도 플래너 v0.3 (2027.02.05~09)</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -104,7 +104,7 @@
         </div>
         <div class="min-w-0">
           <h1 class="text-base sm:text-lg font-bold tracking-tight text-[#1F2421] truncate">
-            도쿄 4인 가족 액티브 여행지도 플래너
+            도쿄 4인 가족 액티브 여행지도 플래너 <span class="ml-1 inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-bold bg-[#C96452] text-white align-middle">v0.3</span>
           </h1>
           <p class="text-xs text-[#5C645E] flex flex-wrap items-center gap-x-2 gap-y-0.5">
             <span>2027.02.05(금) ~ 02.09(화) · 4박 5일</span>
@@ -173,6 +173,11 @@
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#2D6A6A] text-white shadow-sm transition cursor-pointer">
           <i data-lucide="map-pinned" class="w-4 h-4"></i>
           <span>일정 · 지도 · 패스 플래너</span>
+        </button>
+        <button id="viewTabIntake" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#5C645E] hover:text-[#1F2421] transition cursor-pointer">
+          <i data-lucide="link-2" class="w-4 h-4"></i>
+          <span>구글지도 간편 등록</span>
         </button>
         <button id="viewTabDining" type="button"
           class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#5C645E] hover:text-[#1F2421] transition cursor-pointer">
@@ -477,6 +482,194 @@
 
     </div><!-- /#plannerView -->
 
+    <!-- VIEW 3: ULTRA-SIMPLE GOOGLE MAPS SEARCH & LINK INTAKE PAGE (v0.3) -->
+    <div id="intakeView" class="hidden space-y-5">
+
+      <!-- Card A: 1-Click Tokyo Place / Restaurant Search -->
+      <section class="paper-card p-4 sm:p-5 space-y-3.5 bg-[#FCFAF6]">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#1F2421] flex items-center gap-2">
+              <i data-lucide="search" class="w-5 h-5 text-[#2D6A6A]"></i>
+              <span>1. 도쿄 장소 · 식당 바로 검색해서 1초 추가</span>
+            </h2>
+            <p class="text-xs text-[#5C645E] mt-0.5">
+              영업시간이나 좌표를 일일이 적을 필요 없이, 이름만 검색하고 <strong>[스팟 추가]</strong> 또는 <strong>[식당 추가]</strong>를 누르면 끝!
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <select id="quickTargetDest" class="px-2.5 py-1.5 rounded-lg border border-[#E7DFD3] bg-white text-xs font-medium">
+              <option value="wishlist">스팟 저장: 위시리스트</option>
+              <option value="1">스팟 저장: Day 1 (2/5)</option>
+              <option value="2">스팟 저장: Day 2 (2/6)</option>
+              <option value="3">스팟 저장: Day 3 (2/7)</option>
+              <option value="4">스팟 저장: Day 4 (2/8)</option>
+            </select>
+            <select id="quickProposer" class="px-2.5 py-1.5 rounded-lg border border-[#E7DFD3] bg-white text-xs font-medium">
+              <option value="가족 공통">가족 공통</option>
+              <option value="아빠">아빠</option>
+              <option value="엄마">엄마</option>
+              <option value="첫째(만12)">첫째(만12)</option>
+              <option value="둘째(만8)">둘째(만8)</option>
+            </select>
+          </div>
+        </div>
+
+        <form id="placeSearchForm" class="flex flex-col sm:flex-row gap-2">
+          <input id="placeSearchInput" type="text"
+            placeholder="장소·식당 이름 입력 (예: 이치란 시부야, 돈키호테 긴자, 스시잔마이, 시부야 스카이)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#C6DFDC] bg-white text-xs sm:text-sm focus:outline-none focus:border-[#2D6A6A]" />
+          <div class="flex gap-2">
+            <button id="placeSearchBtn" type="submit"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-[#2D6A6A] text-white hover:bg-[#235454] transition cursor-pointer shrink-0 shadow-sm">
+              장소 검색
+            </button>
+            <button id="openGoogleMapsSearchBtn" type="button"
+              class="inline-flex items-center gap-1 px-3.5 py-2.5 rounded-xl text-xs font-semibold border border-[#E7DFD3] bg-white text-[#2D6A6A] hover:bg-[#EBF3F2] transition cursor-pointer shrink-0">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+              <span>구글맵에서 찾기</span>
+            </button>
+          </div>
+        </form>
+
+        <div id="placeSearchStatus" class="text-[11px] text-[#5C645E]"></div>
+        <div id="placeSearchResults" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
+      </section>
+
+      <!-- Card B: 1-Click Google Maps Link Paste -->
+      <section class="paper-card p-4 sm:p-5 space-y-3.5 bg-white">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-base sm:text-lg font-bold text-[#1F2421] flex items-center gap-2">
+              <i data-lucide="link-2" class="w-5 h-5 text-[#C96452]"></i>
+              <span>2. 구글 지도 링크 붙여넣기로 1초 추가</span>
+            </h2>
+            <p class="text-xs text-[#5C645E] mt-0.5">
+              구글 지도 앱에서 <strong>공유 → 링크 복사</strong>한 주소를 붙여넣고 버튼 한 번만 누르면 장소명·좌표·링크가 자동 등록됩니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2">
+          <input id="intakeMapUrl" type="text"
+            placeholder="구글 지도 공유 링크 붙여넣기 (https://maps.app.goo.gl/... 또는 google.com/maps/place/...)"
+            class="flex-1 px-3.5 py-2.5 rounded-xl border-2 border-[#F0D5CE] bg-[#FCFAF6] text-xs sm:text-sm focus:outline-none focus:border-[#C96452]" />
+          <button id="intakeParseBtn" type="button"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold bg-[#1F2421] text-white hover:bg-[#333A36] transition cursor-pointer shrink-0">
+            링크 인식
+          </button>
+        </div>
+
+        <div id="intakeParseStatus" class="text-[11px] text-[#5C645E] min-h-[16px]"></div>
+
+        <!-- Instant 1-Click Confirmation Strip -->
+        <div class="rounded-xl border border-[#E7DFD3] bg-[#FCFAF6] p-3.5 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+            <input id="intakeName" type="text" placeholder="장소명 (링크 붙여넣기 시 자동 입력 · 필요시 수정)"
+              class="sm:col-span-5 px-3 py-2 rounded-lg border border-[#E7DFD3] bg-white text-xs font-semibold focus:outline-none focus:border-[#2D6A6A]" />
+            <div class="sm:col-span-7 flex flex-wrap gap-2">
+              <button id="quickAddLinkSpotBtn" type="button"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#2D6A6A] text-white hover:bg-[#235454] transition cursor-pointer shadow-sm">
+                📍 방문 스팟으로 바로 추가
+              </button>
+              <button id="quickAddLinkRestBtn" type="button"
+                class="flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-[#C96452] text-white hover:bg-[#B25241] transition cursor-pointer shadow-sm">
+                🍽️ 식당 후보로 바로 추가
+              </button>
+            </div>
+          </div>
+
+          <input id="intakeLat" type="hidden" value="" />
+          <input id="intakeLng" type="hidden" value="" />
+
+          <!-- Optional Collapsible Fine-Tuning (Hidden by default so zero tedious typing!) -->
+          <details class="text-xs text-[#5C645E]">
+            <summary class="cursor-pointer font-semibold text-[#2D6A6A] hover:underline select-none">
+              ⚙️ 세부 옵션 조정하기 (선택: 권역 · 메뉴종류 · 영업시간 · 휴무요일 · 메모)
+            </summary>
+            <div class="mt-3 pt-3 border-t border-[#E7DFD3] grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">권역 (단축링크 좌표 미인식 시)</label>
+                <select id="intakeArea" class="w-full px-2.5 py-1.5 rounded-lg border border-[#E7DFD3] text-xs bg-white">
+                  <option value="35.6712,139.7650">긴자 권역</option>
+                  <option value="35.6655,139.7707">쓰키지 권역</option>
+                  <option value="35.6807,139.7688">도쿄역·마루노우치</option>
+                  <option value="35.7148,139.7967">아사쿠사·스카이트리</option>
+                  <option value="35.6248,139.7758">오다이바·도요스</option>
+                  <option value="35.7073,139.7693">우에노·아키하바라</option>
+                  <option value="35.6595,139.7004">시부야·하라주쿠</option>
+                  <option value="35.6895,139.7003">신주쿠</option>
+                  <option value="35.6586,139.7454">도쿄타워·롯폰기</option>
+                  <option value="35.6324,139.8807">도쿄 디즈니 리조트</option>
+                  <option value="35.7950,140.3200">나리타·이온몰</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">스팟 유형 / 식당 메뉴</label>
+                <div class="grid grid-cols-2 gap-1.5">
+                  <select id="intakeSpotCat" class="px-2 py-1.5 rounded-lg border border-[#E7DFD3] text-[11px] bg-white">
+                    <option value="sight">명소</option>
+                    <option value="shop">쇼핑</option>
+                    <option value="kid">아이추천</option>
+                    <option value="food">카페</option>
+                  </select>
+                  <select id="intakeCuisine" class="px-2 py-1.5 rounded-lg border border-[#E7DFD3] text-[11px] bg-white">
+                    <option value="초밥·해산물">초밥·해산물</option>
+                    <option value="라멘·우동">라멘·우동</option>
+                    <option value="돈카츠·규카츠">돈카츠·규카츠</option>
+                    <option value="야키니쿠·스키야키">야키니쿠·스키야키</option>
+                    <option value="텐동·덮밥">텐동·덮밥</option>
+                    <option value="오코노미·몬자">오코노미·몬자</option>
+                    <option value="양식·버거">양식·버거</option>
+                    <option value="간식·아침">간식·아침</option>
+                    <option value="디저트·카페">디저트·카페</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold mb-1">식당 영업시간 (선택)</label>
+                <input id="intakeHours" type="text" value="11:00~21:00"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-[#E7DFD3] text-xs bg-white" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold mb-1">간단 메모 (선택)</label>
+                <input id="intakeNote" type="text" placeholder="예: 아이들이 가고 싶어함"
+                  class="w-full px-2.5 py-1.5 rounded-lg border border-[#E7DFD3] text-xs bg-white" />
+              </div>
+              <div>
+                <span class="block text-[11px] font-semibold mb-1">식당 휴무 요일 (선택)</span>
+                <div class="flex flex-wrap gap-1.5 text-[11px] pt-1">
+                  <label class="inline-flex items-center gap-0.5"><input type="checkbox" class="intake-closed-cb" value="금" />금</label>
+                  <label class="inline-flex items-center gap-0.5"><input type="checkbox" class="intake-closed-cb" value="토" />토</label>
+                  <label class="inline-flex items-center gap-0.5"><input type="checkbox" class="intake-closed-cb" value="일" />일</label>
+                  <label class="inline-flex items-center gap-0.5"><input type="checkbox" class="intake-closed-cb" value="월" />월</label>
+                  <label class="inline-flex items-center gap-0.5"><input type="checkbox" class="intake-closed-cb" value="화" />화</label>
+                </div>
+              </div>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <!-- Quick Overview of Registered Places (Spots + Restaurants) -->
+      <section class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="paper-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#1F2421]">📍 가족 위시리스트 스팟 (<span id="intakeWishCount">0</span>)</h3>
+            <button id="goPlannerFromIntakeBtn" type="button" class="text-[11px] font-semibold text-[#2D6A6A] hover:underline cursor-pointer">일정·지도로 이동 →</button>
+          </div>
+          <div id="intakeWishList" class="space-y-2 max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
+        </div>
+        <div class="paper-card p-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-bold text-[#1F2421]">🍽️ 등록된 식당 후보 (<span id="intakeRestCount">0</span>)</h3>
+            <button id="goDiningFromIntakeBtn" type="button" class="text-[11px] font-semibold text-[#C96452] hover:underline cursor-pointer">식사표 자동배정으로 →</button>
+          </div>
+          <div id="intakeRestList" class="space-y-2 max-h-72 overflow-y-auto scrollbar-thin pr-1"></div>
+        </div>
+      </section>
+    </div><!-- /#intakeView -->
+
     <!-- VIEW 2: DEDICATED DINING PLANNER PAGE (식당 후보 등록 & 자동 배정 / 픽스 / 대체 추천) -->
     <div id="diningView" class="hidden space-y-5">
 
@@ -524,10 +717,20 @@
 
         <!-- Right 5 cols: 식당 후보 등록 폼 + 후보 목록 -->
         <div class="lg:col-span-5 space-y-4">
+          <div class="paper-card p-3.5 bg-[#EBF3F2] border border-[#C6DFDC] flex items-center justify-between gap-2">
+            <div class="text-xs text-[#1F2421]">
+              <div class="font-bold">영업시간 입력이 번거로우신가요?</div>
+              <div class="text-[11px] text-[#5C645E]">검색이나 구글 지도 링크 붙여넣기로 1초 만에 추가하세요.</div>
+            </div>
+            <button id="goIntakeFromDiningBtn" type="button"
+              class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#2D6A6A] text-white hover:bg-[#235454] cursor-pointer shrink-0">
+              링크·검색 등록 →
+            </button>
+          </div>
           <form id="restaurantForm" class="paper-card p-4 space-y-3 bg-white">
             <h3 class="text-sm font-bold text-[#1F2421] flex items-center gap-1.5">
               <i data-lucide="plus-circle" class="w-4 h-4 text-[#C96452]"></i>
-              <span>새 식당 후보 등록</span>
+              <span>새 식당 직접 상세 등록 (선택)</span>
             </h3>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               <div>
@@ -1640,7 +1843,7 @@
           iconSize: [30, 30],
           iconAnchor: [15, 15]
         });
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+        const gmapUrl = s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
         const popupHtml = `
           <div style="min-width:190px;">
             <div style="font-size:10px;font-weight:700;color:#2D6A6A;margin-bottom:2px;">#${idx + 1} · ${catLabel(s.cat)} ${s.time ? '· ' + s.time : ''}</div>
@@ -1872,7 +2075,7 @@
       const stops = dayObj.stops;
       let html = '';
       stops.forEach((s, idx) => {
-        const gmapUrl = `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
+        const gmapUrl = s.mapUrl || `https://www.google.com/maps/search/?api=1&query=${s.lat},${s.lng}`;
         html += `
           <div class="paper-card p-3.5 flex items-start gap-3 transition hover:border-[#B7D0CE]">
             <div class="custom-pin ${catPinClass(s.cat)} shrink-0 mt-0.5" style="width:28px;height:28px;font-size:12px;">${idx + 1}</div>
@@ -2510,25 +2713,73 @@
       if (window.lucide) lucide.createIcons();
     }
 
+    function renderIntakeSummaryLists() {
+      const wCount = document.getElementById('intakeWishCount');
+      const rCount = document.getElementById('intakeRestCount');
+      const wBox = document.getElementById('intakeWishList');
+      const rBox = document.getElementById('intakeRestList');
+      if (wCount) wCount.textContent = String((state.wishlist || []).length);
+      if (rCount) rCount.textContent = String((state.restaurants || []).length);
+      if (wBox) {
+        wBox.innerHTML = (state.wishlist || []).map(w => {
+          const url = w.mapUrl || `https://www.google.com/maps/search/?api=1&query=${w.lat},${w.lng}`;
+          return `
+            <div class="border border-[#E7DFD3] rounded-xl p-2.5 bg-[#FCFAF6] flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold text-[#1F2421] truncate">${w.name} <span class="font-normal text-[10px] text-[#5C645E]">(${catLabel(w.cat)})</span></div>
+                ${w.note ? `<div class="text-[10px] text-[#5C645E] truncate">${w.note}</div>` : ''}
+              </div>
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-[#2D6A6A] hover:underline shrink-0">지도 열기</a>
+            </div>`;
+        }).join('') || `<p class="text-xs text-[#5C645E]">등록된 위시리스트 스팟이 없습니다.</p>`;
+      }
+      if (rBox) {
+        rBox.innerHTML = (state.restaurants || []).map(r => {
+          const url = r.mapUrl || `https://www.google.com/maps/search/?api=1&query=${r.lat},${r.lng}`;
+          return `
+            <div class="border border-[#E7DFD3] rounded-xl p-2.5 bg-[#FCFAF6] flex items-center justify-between gap-2 text-xs">
+              <div class="min-w-0">
+                <div class="font-bold text-[#1F2421] truncate">${r.name} <span class="font-normal text-[10px] text-[#2D6A6A]">(${r.cuisine})</span></div>
+                <div class="text-[10px] text-[#5C645E] truncate">${r.hours} · ${(r.closedDays && r.closedDays.length) ? r.closedDays.join(',') + ' 휴무' : '연중무휴'}</div>
+              </div>
+              <a href="${url}" target="_blank" rel="noopener noreferrer" class="text-[10px] font-semibold text-[#C96452] hover:underline shrink-0">지도 열기</a>
+            </div>`;
+        }).join('') || `<p class="text-xs text-[#5C645E]">등록된 식당 후보가 없습니다.</p>`;
+      }
+    }
+
     function setActiveView(viewName) {
       state.activeView = viewName;
       const pv = document.getElementById('plannerView');
+      const iv = document.getElementById('intakeView');
       const dv = document.getElementById('diningView');
       const tp = document.getElementById('viewTabPlanner');
+      const ti = document.getElementById('viewTabIntake');
       const td = document.getElementById('viewTabDining');
+      const activeCls = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#2D6A6A] text-white shadow-sm transition cursor-pointer';
+      const inactiveCls = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#5C645E] hover:text-[#1F2421] transition cursor-pointer';
+
+      pv.classList.add('hidden');
+      iv.classList.add('hidden');
+      dv.classList.add('hidden');
+      tp.className = inactiveCls;
+      ti.className = inactiveCls;
+      td.className = inactiveCls;
+
       if (viewName === 'dining') {
-        pv.classList.add('hidden');
         dv.classList.remove('hidden');
-        td.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#2D6A6A] text-white shadow-sm transition cursor-pointer';
-        tp.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#5C645E] hover:text-[#1F2421] transition cursor-pointer';
+        td.className = activeCls;
         renderDiningView();
+      } else if (viewName === 'intake') {
+        iv.classList.remove('hidden');
+        ti.className = activeCls;
+        renderIntakeSummaryLists();
       } else {
-        dv.classList.add('hidden');
         pv.classList.remove('hidden');
-        tp.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold bg-[#2D6A6A] text-white shadow-sm transition cursor-pointer';
-        td.className = 'inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs sm:text-sm font-bold text-[#5C645E] hover:text-[#1F2421] transition cursor-pointer';
+        tp.className = activeCls;
         if (map) setTimeout(() => map.invalidateSize(), 150);
       }
+      if (window.lucide) lucide.createIcons();
     }
 
     function renderSummaryTable() {
@@ -2660,6 +2911,7 @@
       renderQuickAddChips();
       renderSummaryTable();
       renderDiningView();
+      renderIntakeSummaryLists();
       updateMap();
       if (window.lucide) lucide.createIcons();
     }
@@ -3090,8 +3342,18 @@
       });
 
       // Sync Modal wiring
-      const GAS_SCRIPT_TEMPLATE = `// 도쿄 4인 가족 여행 플래너 - 구글 드라이브 실시간 동기화 웹앱 (Google Apps Script)
+      const GAS_SCRIPT_TEMPLATE = `// 도쿄 4인 가족 여행 플래너 - 구글 드라이브 실시간 동기화 + 구글지도 단축링크 해석 (Google Apps Script)
 function doGet(e) {
+  if (e && e.parameter && e.parameter.resolveUrl) {
+    try {
+      var target = e.parameter.resolveUrl;
+      var resp = UrlFetchApp.fetch(target, { followRedirects: false, muteHttpExceptions: true });
+      var loc = resp.getHeaders()['Location'] || resp.getHeaders()['location'] || target;
+      return ContentService.createTextOutput(JSON.stringify({ resolvedUrl: loc })).setMimeType(ContentService.MimeType.JSON);
+    } catch (err) {
+      return ContentService.createTextOutput(JSON.stringify({ resolvedUrl: e.parameter.resolveUrl })).setMimeType(ContentService.MimeType.JSON);
+    }
+  }
   var room = (e && e.parameter && e.parameter.room) ? e.parameter.room : 'PARK-TOKYO-2027';
   var fileName = 'tokyo_planner_' + room + '.json';
   var files = DriveApp.getFilesByName(fileName);
@@ -3180,11 +3442,296 @@ function doPost(e) {
         copyTextSafe(GAS_SCRIPT_TEMPLATE, '구글 드라이브 Apps Script 코드를 복사했어요!');
       });
 
-      // View Switcher (일정·지도 vs 식당 플래너)
+      // View Switcher (일정·지도 vs 구글지도 간편 등록 vs 식사표·자동배정)
       document.getElementById('viewTabPlanner').addEventListener('click', () => { setActiveView('planner'); saveState(true); });
+      document.getElementById('viewTabIntake').addEventListener('click', () => { setActiveView('intake'); saveState(true); });
       document.getElementById('viewTabDining').addEventListener('click', () => { setActiveView('dining'); saveState(true); });
-      const mobDining = document.getElementById('mobNavDiningBtn');
-      if (mobDining) mobDining.addEventListener('click', () => { setActiveView('dining'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+      document.getElementById('goPlannerFromIntakeBtn').addEventListener('click', () => setActiveView('planner'));
+      document.getElementById('goDiningFromIntakeBtn').addEventListener('click', () => setActiveView('dining'));
+
+      // Unified Google Maps Search & 1-Click Link Intake Logic (v0.3)
+      const goIntakeDiningBtn = document.getElementById('goIntakeFromDiningBtn');
+      if (goIntakeDiningBtn) goIntakeDiningBtn.addEventListener('click', () => setActiveView('intake'));
+
+      function guessCategoryFromName(name) {
+        const n = (name || '').toLowerCase();
+        if (/스시|초밥|sushi|마구로|해산물|카이센|우니/.test(n)) return { mode: 'rest', cuisine: '초밥·해산물' };
+        if (/라멘|ramen|우동|udon|소바|soba|츠케멘|이치란|카가리/.test(n)) return { mode: 'rest', cuisine: '라멘·우동' };
+        if (/돈카츠|규카츠|katsu|tonkatsu|gyukatsu/.test(n)) return { mode: 'rest', cuisine: '돈카츠·규카츠' };
+        if (/야키니쿠|스키야키|와규|yakiniku|sukiyaki|스테이크|steak/.test(n)) return { mode: 'rest', cuisine: '야키니쿠·스키야키' };
+        if (/텐동|덮밥|tendon|tempura|텐푸라/.test(n)) return { mode: 'rest', cuisine: '텐동·덮밥' };
+        if (/몬자|오코노미|monja|okonomiyaki/.test(n)) return { mode: 'rest', cuisine: '오코노미·몬자' };
+        if (/카페|cafe|coffee|커피|베이커리|디저트|팬케이크|빵/.test(n)) return { mode: 'rest', cuisine: '디저트·카페' };
+        if (/식당|맛집|레스토랑|restaurant|이자카야|izakaya|버거|burger/.test(n)) return { mode: 'rest', cuisine: '양식·버거' };
+        if (/돈키호테|유니클로|이토야|백화점|몰|mall|parco|쇼핑|아울렛|기념품|포켓몬|닌텐도|로프트/.test(n)) return { mode: 'spot', cat: 'shop' };
+        if (/디즈니|disney|팀랩|teamlab|동물원|수족관|키자니아|해리포터/.test(n)) return { mode: 'spot', cat: 'kid' };
+        return { mode: 'spot', cat: 'sight' };
+      }
+
+      function inferMealsFromHours(hoursStr) {
+        const h = String(hoursStr || '');
+        if (/24/.test(h)) return ['breakfast', 'lunch', 'dinner'];
+        const m = h.match(/(\d{1,2})\s*:/);
+        const startHour = m ? parseInt(m[1], 10) : 11;
+        const meals = [];
+        if (startHour <= 9) meals.push('breakfast');
+        meals.push('lunch', 'dinner');
+        return meals;
+      }
+
+      function extractGoogleMapsInfo(rawText) {
+        const text = String(rawText || '').trim();
+        const urlMatch = text.match(/https?:\/\/[^\s]+/);
+        const url = urlMatch ? urlMatch[0] : '';
+        const textWithoutUrl = text.replace(url, '').trim();
+
+        let name = '';
+        const placeMatch = url.match(/\/maps\/place\/([^\/?#@]+)/);
+        if (placeMatch) {
+          try { name = decodeURIComponent(placeMatch[1].replace(/\+/g, ' ')); } catch (e) { name = placeMatch[1]; }
+        } else if (url.match(/[?&]q=([^&]+)/)) {
+          const qVal = url.match(/[?&]q=([^&]+)/)[1];
+          if (!/^-?\d+\.\d+,-?\d+\.\d+$/.test(qVal)) {
+            try { name = decodeURIComponent(qVal.replace(/\+/g, ' ')); } catch (e) {}
+          }
+        }
+        if (!name && textWithoutUrl) {
+          name = textWithoutUrl.split('\n')[0].replace(/[-·|]+$/, '').trim();
+        }
+        const coords = parseCoordsFromText(url);
+        const isShort = /maps\.app\.goo\.gl|goo\.gl\/maps/i.test(url);
+        return { url, name, coords, isShort };
+      }
+
+      function quickCommitPlace(type, payload) {
+        const proposer = document.getElementById('quickProposer').value || '가족 공통';
+        const dest = document.getElementById('quickTargetDest').value || 'wishlist';
+        const guess = guessCategoryFromName(payload.name);
+
+        if (type === 'rest') {
+          const hours = payload.hours || document.getElementById('intakeHours').value.trim() || '11:00~21:00';
+          const closedDays = payload.closedDays || [];
+          const cuisine = payload.cuisine || guess.cuisine || document.getElementById('intakeCuisine').value || '양식·버거';
+          state.restaurants.unshift({
+            id: 'r_' + Date.now(),
+            name: payload.name,
+            cuisine,
+            lat: payload.lat,
+            lng: payload.lng,
+            mapUrl: payload.mapUrl || `https://www.google.com/maps/search/?api=1&query=${payload.lat},${payload.lng}`,
+            hours,
+            meals: inferMealsFromHours(hours),
+            closedDays,
+            note: payload.note || (proposer !== '가족 공통' ? `${proposer} 추천` : '')
+          });
+          saveState();
+          renderAll();
+          showToast(`🍽️ '${payload.name}' 식당 후보에 1초 등록 완료!`);
+        } else {
+          const spotObj = {
+            id: 'spot_' + Date.now(),
+            name: payload.name,
+            cat: payload.cat || guess.cat || document.getElementById('intakeSpotCat').value || 'sight',
+            proposer,
+            lat: payload.lat,
+            lng: payload.lng,
+            mapUrl: payload.mapUrl || `https://www.google.com/maps/search/?api=1&query=${payload.lat},${payload.lng}`,
+            note: payload.note || ''
+          };
+          if (dest === 'wishlist') {
+            state.wishlist.unshift(spotObj);
+            saveState();
+            renderAll();
+            showToast(`📍 '${payload.name}' 가족 위시리스트에 1초 등록 완료!`);
+          } else {
+            addStopToDay(spotObj, parseInt(dest, 10));
+          }
+        }
+      }
+
+      // Live Tokyo Place Search (OpenStreetMap Nominatim + Local Catalog)
+      let lastSearchResults = [];
+      async function runPlaceSearch(query) {
+        const q = String(query || '').trim();
+        const statusEl = document.getElementById('placeSearchStatus');
+        const box = document.getElementById('placeSearchResults');
+        if (!q) { statusEl.textContent = '검색할 장소나 식당 이름을 입력해 주세요.'; return; }
+
+        statusEl.textContent = `'${q}' 도쿄·나리타 지역에서 검색 중...`;
+        box.innerHTML = '';
+
+        // 1. Instant local catalog matches
+        const ql = q.toLowerCase();
+        const localHits = CATALOG.filter(c => c.name.toLowerCase().includes(ql) || c.note.toLowerCase().includes(ql)).map(c => ({
+          name: c.name,
+          address: c.note,
+          lat: c.lat,
+          lng: c.lng,
+          hours: '10:00~21:00',
+          source: '추천 DB'
+        }));
+
+        // 2. Live Nominatim search bounded to Tokyo/Chiba
+        let remoteHits = [];
+        try {
+          const url = `https://nominatim.openstreetmap.org/search?format=json&addressdetails=1&extratags=1&limit=6&viewbox=138.9,36.0,140.6,35.4&q=${encodeURIComponent(q + ' Tokyo')}`;
+          const res = await fetch(url, { headers: { 'Accept-Language': 'ko,ja,en' } });
+          if (res.ok) {
+            const arr = await res.json();
+            remoteHits = (arr || []).map(item => {
+              const title = (item.name || item.display_name.split(',')[0] || q).trim();
+              const addr = item.display_name.split(',').slice(1, 4).join(', ').trim();
+              const oh = (item.extratags && item.extratags.opening_hours) ? item.extratags.opening_hours : '11:00~21:00 (구글맵 확인)';
+              return {
+                name: title,
+                address: addr || '도쿄 권역',
+                lat: parseFloat(item.lat),
+                lng: parseFloat(item.lon),
+                hours: oh,
+                source: '지도 검색'
+              };
+            });
+          }
+        } catch (e) {}
+
+        lastSearchResults = [...localHits, ...remoteHits].slice(0, 6);
+        if (!lastSearchResults.length) {
+          statusEl.innerHTML = `검색 결과가 없습니다. 오른쪽 <strong>[구글맵에서 찾기]</strong>를 눌러 링크를 복사해 아래 칸에 붙여넣어 주세요!`;
+          return;
+        }
+
+        statusEl.textContent = `검색 결과 ${lastSearchResults.length}곳 — 원하는 버튼 한 번만 누르면 바로 등록됩니다.`;
+        box.innerHTML = lastSearchResults.map((r, idx) => `
+          <div class="border border-[#E7DFD3] rounded-xl p-3 bg-white flex flex-col justify-between gap-2 shadow-xs">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-xs font-bold text-[#1F2421]">${r.name}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-[#EBF3F2] text-[#2D6A6A] font-semibold">GPS 자동</span>
+              </div>
+              <div class="text-[10px] text-[#5C645E] mt-0.5 line-clamp-1">${r.address}</div>
+              <div class="text-[10px] text-[#7D756A] mt-0.5">영업: ${r.hours}</div>
+            </div>
+            <div class="flex gap-1.5 pt-1">
+              <button type="button" data-ridx="${idx}" data-addtype="spot"
+                class="search-quick-add flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-[#2D6A6A] text-white hover:bg-[#235454] cursor-pointer">
+                📍 스팟 추가
+              </button>
+              <button type="button" data-ridx="${idx}" data-addtype="rest"
+                class="search-quick-add flex-1 py-1.5 rounded-lg text-[11px] font-bold bg-[#C96452] text-white hover:bg-[#B25241] cursor-pointer">
+                🍽️ 식당 추가
+              </button>
+            </div>
+          </div>`).join('');
+
+        box.querySelectorAll('.search-quick-add').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const r = lastSearchResults[parseInt(btn.dataset.ridx, 10)];
+            if (!r) return;
+            quickCommitPlace(btn.dataset.addtype, {
+              name: r.name,
+              lat: r.lat,
+              lng: r.lng,
+              hours: r.hours.replace(' (구글맵 확인)', ''),
+              note: r.address
+            });
+          });
+        });
+      }
+
+      document.getElementById('placeSearchForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        runPlaceSearch(document.getElementById('placeSearchInput').value);
+      });
+
+      document.getElementById('openGoogleMapsSearchBtn').addEventListener('click', () => {
+        const q = document.getElementById('placeSearchInput').value.trim();
+        const url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent((q || '도쿄 맛집') + ' Tokyo')}`;
+        window.open(url, '_blank', 'noopener,noreferrer');
+      });
+
+      // Google Maps Link Auto-Parse & 1-Click Add
+      async function analyzeIntakeUrl() {
+        const raw = document.getElementById('intakeMapUrl').value.trim();
+        const statusEl = document.getElementById('intakeParseStatus');
+        if (!raw) { statusEl.textContent = '구글 지도 링크를 먼저 붙여넣어 주세요.'; return; }
+
+        let info = extractGoogleMapsInfo(raw);
+        if (info.isShort && !info.coords && syncCfg.enabled && syncCfg.provider === 'gdrive' && syncCfg.endpoint) {
+          statusEl.textContent = '구글 드라이브 웹앱으로 단축 링크 장소명·좌표 해석 중...';
+          try {
+            const base = syncCfg.endpoint.trim().replace(/\/+$/, '');
+            const sep = base.includes('?') ? '&' : '?';
+            const res = await fetch(`${base}${sep}resolveUrl=${encodeURIComponent(info.url)}`);
+            if (res.ok) {
+              const data = await res.json();
+              if (data && data.resolvedUrl) {
+                const expanded = extractGoogleMapsInfo(data.resolvedUrl);
+                if (expanded.coords) info.coords = expanded.coords;
+                if (expanded.name && !info.name) info.name = expanded.name;
+              }
+              if (data && data.title && !info.name) info.name = data.title;
+            }
+          } catch (e) {}
+        }
+
+        if (info.name) document.getElementById('intakeName').value = info.name;
+        if (info.coords) {
+          document.getElementById('intakeLat').value = info.coords.lat;
+          document.getElementById('intakeLng').value = info.coords.lng;
+          statusEl.innerHTML = `<span class="text-emerald-700 font-semibold">✅ GPS 좌표(${info.coords.lat.toFixed(4)}, ${info.coords.lng.toFixed(4)}) 자동 인식 완료! 아래 버튼으로 바로 추가하세요.</span>`;
+        } else if (info.isShort) {
+          document.getElementById('intakeLat').value = '';
+          document.getElementById('intakeLng').value = '';
+          statusEl.innerHTML = `<span class="text-[#A97D38] font-semibold">🔗 단축 링크 저장 준비 완료! 장소명만 확인하고 바로 추가 버튼을 누르세요.</span>`;
+        } else {
+          document.getElementById('intakeLat').value = '';
+          document.getElementById('intakeLng').value = '';
+          statusEl.innerHTML = `<span class="text-[#5C645E]">링크 확인 완료 — 바로 추가 버튼을 눌러 주세요.</span>`;
+        }
+
+        const guess = guessCategoryFromName(info.name || document.getElementById('intakeName').value);
+        if (guess.cuisine) document.getElementById('intakeCuisine').value = guess.cuisine;
+        if (guess.cat) document.getElementById('intakeSpotCat').value = guess.cat;
+      }
+
+      document.getElementById('intakeParseBtn').addEventListener('click', analyzeIntakeUrl);
+      document.getElementById('intakeMapUrl').addEventListener('paste', () => setTimeout(analyzeIntakeUrl, 60));
+
+      function commitFromLink(type) {
+        const name = document.getElementById('intakeName').value.trim();
+        if (!name) {
+          showToast('장소 이름을 확인하거나 입력해 주세요.');
+          document.getElementById('intakeName').focus();
+          return;
+        }
+        const rawInput = document.getElementById('intakeMapUrl').value.trim();
+        const urlMatch = rawInput.match(/https?:\/\/[^\s]+/);
+        const mapUrl = urlMatch ? urlMatch[0] : '';
+        const [pLat, pLng] = document.getElementById('intakeArea').value.split(',').map(Number);
+        const lat = parseFloat(document.getElementById('intakeLat').value) || pLat;
+        const lng = parseFloat(document.getElementById('intakeLng').value) || pLng;
+        const closedDays = Array.from(document.querySelectorAll('.intake-closed-cb:checked')).map(cb => cb.value);
+
+        quickCommitPlace(type, {
+          name,
+          lat,
+          lng,
+          mapUrl,
+          hours: document.getElementById('intakeHours').value.trim() || '11:00~21:00',
+          closedDays,
+          note: document.getElementById('intakeNote').value.trim()
+        });
+
+        document.getElementById('intakeMapUrl').value = '';
+        document.getElementById('intakeName').value = '';
+        document.getElementById('intakeLat').value = '';
+        document.getElementById('intakeLng').value = '';
+        document.getElementById('intakeNote').value = '';
+        document.getElementById('intakeParseStatus').textContent = '';
+      }
+
+      document.getElementById('quickAddLinkSpotBtn').addEventListener('click', () => commitFromLink('spot'));
+      document.getElementById('quickAddLinkRestBtn').addEventListener('click', () => commitFromLink('rest'));
 
       // Ensure mobile nav planner buttons switch back to planner view
       document.querySelectorAll('.mob-nav-btn').forEach(btn => {
