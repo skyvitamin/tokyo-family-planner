@@ -1,0 +1,11 @@
+{
+  "appId": "com.family.tokyotrip2027",
+  "appName": "도쿄가족플래너 v0.3",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
