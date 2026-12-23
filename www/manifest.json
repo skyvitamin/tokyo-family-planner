@@ -1,0 +1,9 @@
+{
+  "name": "도쿄 4인 가족 여행지도 플래너",
+  "short_name": "도쿄플래너",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#FAF7F2",
+  "theme_color": "#2D6A6A",
+  "lang": "ko"
+}
